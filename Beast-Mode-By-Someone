@@ -1,0 +1,1253 @@
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+
+local cue2 = Instance.new("Sound")
+cue2.Parent = game.Workspace
+cue2.Name = "Spawn"
+cue2.SoundId = "rbxassetid://6420027936"
+cue2.Volume = 1
+cue2.PlaybackSpeed = 0.25
+cue2:Play()
+
+local cue2 = Instance.new("Sound")
+cue2.Parent = game.Workspace
+cue2.Name = "Spawn"
+cue2.SoundId = "rbxassetid://9113731836"
+cue2.Volume = 1
+cue2.PlaybackSpeed = 1
+cue2.Looped = true
+cue2:Play()
+
+pcall(function()
+local allowedUsers = {
+    ["Nguyenkhai7ABpB"] = true,
+    ["JakubieNR4771"] = true
+}
+
+if not allowedUsers[game.Players.LocalPlayer.Name] then
+    return
+end
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+local Commands = {
+    revoker = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/revoker",
+    disturbance = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/Disturbance1",
+    dreed = "https://raw.githubusercontent.com/talales/Nhankg_/refs/heads/main/intro%20fragmented",
+    hunger = "https://raw.githubusercontent.com/eoyoustme/back/refs/heads/main/Hunger1",
+    rebound = "https://raw.githubusercontent.com/talales/Nhankg/refs/heads/main/rebound",
+    torment = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/Torment12",
+    daze = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/Daze11",
+    struggle = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/Struggle",
+    perator = "https://raw.githubusercontent.com/talales/Ngakh/refs/heads/main/perator",
+    fluster = "https://raw.githubusercontent.com/talales/Nhankg./refs/heads/main/Fluster",
+    detph = "https://raw.githubusercontent.com/eoyoustme/Script/refs/heads/main/Detph1",
+    draft = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/Draft1"
+}
+
+local function spawnEntity(cmd)
+    cmd = string.lower(cmd)
+
+    if Commands[cmd] then
+        pcall(function()
+            loadstring(game:HttpGet(Commands[cmd]))()
+        end)
+
+        require(LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Spawned: "..cmd, true)
+    else
+        require(LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Unknown command: "..cmd, true)
+    end
+end
+
+LocalPlayer.Chatted:Connect(function(msg)
+    if string.sub(msg,1,1) == "/" then
+        local cmd = string.sub(msg,2)
+        spawnEntity(cmd)
+    end
+end)
+
+require(LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Admin Commands Loaded", true)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/stamina"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/Intro"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/talales/Nhankg8262/refs/heads/main/test.pcm"))()
+
+end)
+
+local entityList = {
+{url = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/revoker", delay = 370},
+{url = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/Disturbance1", delay = 240},
+{url = "https://raw.githubusercontent.com/talales/Nhankg_/refs/heads/main/intro%20fragmented", delay = 30},
+{url = "https://raw.githubusercontent.com/eoyoustme/back/refs/heads/main/Hunger1", delay = 490},
+{url = "https://raw.githubusercontent.com/talales/Nhankg/refs/heads/main/rebound", delay = 555},
+{url = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/Torment12", delay = 620},
+{url = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/Daze11", delay = 85},
+{url = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/Struggle", delay = 420},
+{url = "https://raw.githubusercontent.com/talales/Ngakh/refs/heads/main/perator", delay = 9400},
+{url = "https://raw.githubusercontent.com/talales/Nhankg./refs/heads/main/Fluster",delay = 295},
+{url = "https://raw.githubusercontent.com/eoyoustme/Script/refs/heads/main/Detph1",delay = 690},
+{url = "https://raw.githubusercontent.com/eoyoustme/ohh/refs/heads/main/Draft1",delay = 480},
+}
+
+for _, entity in ipairs(entityList) do
+coroutine.wrap(function()
+while true do
+wait(entity.delay)
+pcall(function()
+loadstring(game:HttpGet(entity.url))()
+end)
+end
+end)()
+end
+
+-- new
+
+require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Beast Mode Executed",true)
+wait(2) require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Made by Doors Community :)",true)
+wait(2) require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Credits to YOU and all the mode creators",true)
+wait(2) require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Enjoy",true)
+
+-- Echo Sound
+
+game.SoundService.AmbientReverb = "ConcertHall"
+
+-- Fog
+
+local Lighting = game:GetService("Lighting")
+Lighting.Ambient = Color3.new(0, 0, 0)
+Lighting.Brightness = 0.1
+Lighting.FogEnd = 99
+Lighting.FogStart = 85
+Lighting.FogColor = Color3.new(0, 0, 0)
+
+-- Fireplace Brightness Even More
+
+coroutine.wrap(function()
+
+if game:GetService("ReplicatedStorage").GameData.Floor.Value == "Hotel" then
+ 
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Connect(function()
+ 
+    wait(0.0005)
+
+game.Workspace.CurrentRooms[game.ReplicatedStorage.GameData.LatestRoom.Value].Assets.Fireplace.Fireplace_Logs.Log.FireLight.Brightness = 25
+
+end)
+
+--[[ ]]--
+
+end
+
+end)()
+
+--
+
+-- Nightmare Eyes
+ 
+coroutine.wrap(function()
+ 
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Connect(function()
+ 
+    wait(1)
+
+game.Players.LocalPlayer.PlayerGui.MainUI.Jumpscare.Jumpscare_Eyes.BackgroundColor3 = Color3.fromRGB(255, 0, 55)
+ 
+    if game.Workspace:FindFirstChild("Eyes") then
+ 
+game.Workspace.Eyes.Core.Attachment.EyesParticle.Color = ColorSequence.new({
+ 
+            ColorSequenceKeypoint.new(0, Color3.new(1, 0.305881, 0.305881)),
+ 
+            ColorSequenceKeypoint.new(0.305881, Color3.new(1, 0.305881, 0.305881)),
+ 
+            ColorSequenceKeypoint.new(0.305881, Color3.new(1, 0.305881, 0.305881)),
+ 
+            ColorSequenceKeypoint.new(1, Color3.new(1, 0.305881, 0.305881)),
+ 
+        })
+ 
+		--
+ 
+game.Workspace.Eyes.Core.Ambience.PlaybackSpeed = 0.6
+
+    end
+
+end)
+ 
+--
+
+if game:GetService("ReplicatedStorage").GameData.Floor.Value == "Fools" then
+
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Connect(function()
+ 
+    wait(1)
+ 
+    if game.Workspace:FindFirstChild("Eyes") then
+ 
+game.Workspace.Eyes.Core.Attachment.EyesParticle.Color = ColorSequence.new({
+ 
+            ColorSequenceKeypoint.new(0, Color3.new(1, 0.305881, 0.305881)),
+ 
+            ColorSequenceKeypoint.new(0.305881, Color3.new(1, 0.305881, 0.305881)),
+ 
+            ColorSequenceKeypoint.new(0.305881, Color3.new(1, 0.305881, 0.305881)),
+ 
+            ColorSequenceKeypoint.new(1, Color3.new(1, 0.305881, 0.305881)),
+ 
+        })
+ 
+		--
+ 
+game.Workspace.Eyes.Core.Ambience.PlaybackSpeed = 0.9
+
+    end
+
+end)
+ 
+--
+
+--[[ ]]--
+
+end
+ 
+end)()
+ 
+--
+
+-- Timothy New Jumpscare Sound
+
+game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game.RemoteListener.Modules.SpiderJumpscare.Scare.SoundId = "rbxassetid://8080941676"
+
+-- Hide Monster Release Scare
+
+game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game.RemoteListener.Modules.HideMonster.Scare.SoundId = "rbxassetid://9126213741"
+
+-- Screech Modified
+
+game.ReplicatedStorage.Entities.Screech.Top.Eyes.Color = Color3.fromRGB(255, 255, 0)
+game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game.RemoteListener.Modules.Screech.Caught.SoundId = "rbxassetid://7492033495"
+game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game.RemoteListener.Modules.Screech.Caught.PlaybackSpeed = 1.6
+game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game.RemoteListener.Modules.Screech.Attack.SoundId = "rbxassetid://8080941676"
+
+coroutine.wrap(function()
+    while true do
+        wait(1060)
+ ---====== Load spawner ======---
+
+local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/DOORS-Entity-Spawner-V2/main/init.luau"))()
+
+---====== Create entity ======---
+
+local entity = Spawner:Create({
+	Entity = {
+		Name = "Sandstorm",
+		Asset = "rbxassetid://77373128348223",
+		HeightOffset = 0
+	},
+	Lights = {
+		Flicker = {
+			Enabled = true,
+			Duration = 6
+		},
+		Shatter = false,
+		Repair = false
+	},
+	Earthquake = {
+		Enabled = true
+	},
+	CameraShake = {
+		Enabled = true,
+		Range = 200,
+		Values = {2.5, 30, 0.2, 2} -- Magnitude, Roughness, FadeIn, FadeOut
+	},
+	Movement = {
+		Speed = 110,
+		Delay = 6,
+		Reversed = false
+	},
+	Rebounding = {
+		Enabled = false,
+		Type = "Ambush",
+		Min = 1,
+		Max = 1,
+		Delay = 1
+	},
+	Damage = {
+		Enabled = true,
+		Range = 60,
+		Amount = 25
+	},
+	Crucifixion = {
+		Enabled = true,
+		Range = 60,
+		Resist = true,
+		Break = true
+	},
+	Death = {
+		Type = "Guiding",
+		Hints = {"You died to Sandstorm", "When lights flicker, hide", "Find any hiding spot", "Good luck next time", "DA STORMMMM"},
+		Cause = "DA STORNMMMM"
+	}
+})
+
+---====== Debug entity ======---
+
+entity:SetCallback("OnSpawned", function()
+    print("Entity has spawned")
+end)
+
+entity:SetCallback("OnStartMoving", function()
+    print("Entity has started moving")
+end)
+
+entity:SetCallback("OnEnterRoom", function(room: Model, firstTime: boolean)
+    if firstTime == true then
+        print("Entity has entered room: ".. room.Name.. " for the first time")
+    else
+        print("Entity has entered room: ".. room.Name.. " again")
+    end
+end)
+
+entity:SetCallback("OnLookAt", function(lineOfSight: boolean)
+	if lineOfSight == true then
+		print("Player is looking at entity")
+	else
+		print("Player view is obstructed by something")
+	end
+end)
+
+entity:SetCallback("OnRebounding", function(startOfRebound: boolean)
+    if startOfRebound == true then
+        print("Entity has started rebounding")
+	else
+        print("Entity has finished rebounding")
+	end
+end)
+
+entity:SetCallback("OnDespawning", function()
+    print("Entity is despawning")
+end)
+
+entity:SetCallback("OnDespawned", function()
+    print("Entity has despawned")
+end)
+
+---====== Load achievement giver ======---
+local achievementGiver = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"))()
+
+---====== Display achievement ======---
+achievementGiver({
+Title = "A weird feeling",
+Desc = "That tornado... seems different",
+Reason = "Survive Sandstorm",
+Image = "rbxassetid://109728192443270"
+})
+
+entity:SetCallback("OnDamagePlayer", function(newHealth: number)
+	if newHealth <= 0 then
+		print("Entity has killed the player")
+	else
+		print("Entity has damaged the player")
+	end
+end)
+
+--[[
+
+DEVELOPER NOTE:
+By overwriting 'CrucifixionOverwrite' the default crucifixion callback will be replaced with your custom callback.
+
+entity:SetCallback("CrucifixionOverwrite", function()
+    print("Custom crucifixion callback")
+end)
+
+]]--
+
+---====== Run entity ======---
+
+entity:Run(true)
+end
+end)()
+
+coroutine.wrap(function()
+    while true do
+        wait(870)
+---====== Load spawner ======---
+
+local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/DOORS-Entity-Spawner-V2/main/init.luau"))()
+
+---====== Create entity ======---
+
+local entity = Spawner:Create({
+	Entity = {
+		Name = "Terminal",
+		Asset = "rbxassetid://11419480391",
+		HeightOffset = 0
+	},
+	Lights = {
+		Flicker = {
+			Enabled = true,
+			Duration = 3
+		},
+		Shatter = true,
+		Repair = false
+	},
+	Earthquake = {
+		Enabled = true
+	},
+	CameraShake = {
+		Enabled = true,
+		Range = 400,
+		Values = {1.3, 10, 0.1, 1} -- Magnitude, Roughness, FadeIn, FadeOut
+	},
+	Movement = {
+		Speed = 230,
+		Delay = 5,
+		Reversed = true
+	},
+	Rebounding = {
+		Enabled = true,
+		Type = "Ambush",
+		Min = 1,
+		Max = 1,
+		Delay = 3
+	},
+	Damage = {
+		Enabled = true,
+		Range = 20,
+		Amount = 200
+	},
+	Crucifixion = {
+		Enabled = true,
+		Range = 40,
+		Resist = false,
+		Break = true
+	},
+	Death = {
+		Type = "Guiding",
+		Hints = {"You died to terminal", "Use what you learned from ..., CLOSE and THE GAME", "When lights flicker,  DONT hide", "GLITCH LOVES YOU"},
+		Cause = "Terminal"
+	}
+})
+
+---====== Debug entity ======---
+
+entity:SetCallback("OnSpawned", function()
+    print("Entity has spawned")
+end)
+
+entity:SetCallback("OnStartMoving", function()
+    print("Entity has started moving")
+end)
+
+entity:SetCallback("OnEnterRoom", function(room: Model, firstTime: boolean)
+    if firstTime == true then
+        print("Entity has entered room: ".. room.Name.. " for the first time")
+    else
+        print("Entity has entered room: ".. room.Name.. " again")
+    end
+end)
+
+entity:SetCallback("OnLookAt", function(lineOfSight: boolean)
+	if lineOfSight == true then
+		print("Player is looking at entity")
+	else
+		print("Player view is obstructed by something")
+	end
+end)
+
+entity:SetCallback("OnRebounding", function(startOfRebound: boolean)
+    if startOfRebound == true then
+        print("Entity has started rebounding")
+	else
+        print("Entity has finished rebounding")
+	end
+end)
+
+entity:SetCallback("OnDespawning", function()
+    print("Entity is despawning")
+end)
+
+entity:SetCallback("OnDespawned", function()
+    print("Entity has despawned")
+end)
+
+---====== Load achievement giver ======---
+local achievementGiver = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"))()
+
+---====== Display achievement ======---
+achievementGiver({
+Title = "Twisted Power",
+Desc = "The glitch will end us",
+Reason = "Survive Terminal",
+Image = "rbxassetid://122900667492543"
+})
+
+entity:SetCallback("OnDamagePlayer", function(newHealth: number)
+	if newHealth <= 0 then
+		print("Entity has killed the player")
+	else
+		print("Entity has damaged the player")
+	end
+end)
+
+--[[
+
+DEVELOPER NOTE:
+By overwriting 'CrucifixionOverwrite' the default crucifixion callback will be replaced with your custom callback.
+
+entity:SetCallback("CrucifixionOverwrite", function()
+
+
+    print("Custom crucifixion callback")
+end)
+
+]]--
+
+---====== Run entity ======---
+
+entity:Run(true)
+end
+end)() 
+
+
+coroutine.wrap(function()
+    while true do
+        wait(700)
+local Kill = true
+local eye = game:GetObjects("rbxassetid://17613254436")[1]
+eye.Parent = game.Workspace
+local eyes = eye:FindFirstChildWhichIsA("BasePart") or eye:FindFirstChildWhichIsA("Part")
+eyes.CFrame = game.Workspace.CurrentRooms:GetChildren()[#game.Workspace.CurrentRooms:GetChildren() - 1].Parts.Floor.CFrame + Vector3.new(0,5,0)
+
+local sound = Instance.new("Sound")
+sound.Parent = eyes
+sound.SoundId = "rbxassetid://0"
+sound.Volume = 1
+sound.PlaybackSpeed = 1
+sound.MaxDistance = 500
+sound.Looped = true
+sound:Play()
+
+wait(1.5)
+task.spawn(function()
+    while Kill == true do
+        task.wait(0.09)
+        local _ , camera = game.Workspace.CurrentCamera:WorldToViewportPoint(eyes.Position)
+        if camera then
+                game.Players.LocalPlayer.Character.Humanoid:TakeDamage(1.01)
+        end
+    if game.Players.LocalPlayer.Character.Humanoid.Health <= 0 then
+                game.ReplicatedStorage.GameStats["Player_".. game.Players.LocalPlayer.Name].Total.DeathCause.Value = "Shadow Eyes"
+    end
+   end
+end)
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+Kill = false
+eye:Destroy()
+---====== Load achievement giver ======---
+local achievementGiver = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"))()
+
+---====== Display achievement ======---
+achievementGiver({
+Title = "Mirror Breaker",
+Desc = "Am I THAT ugly?",
+Reason = "Survive Rage",
+Image = "rbxassetid://101536583758320"
+})
+end
+end)() 
+
+
+coroutine.wrap(function()
+    while true do
+        wait(615)
+---====== Load spawner ======---
+
+local Spawner = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/DOORS-Entity-Spawner-V2/main/init.luau"))()
+
+---====== Create entity ======---
+
+local entity = Spawner:Create({
+	Entity = {
+		Name = "?-60",
+		Asset = "rbxassetid://13299773104",
+		HeightOffset = 0
+	},
+	Lights = {
+		Flicker = {
+			Enabled = true,
+			Duration = 9
+		},
+		Shatter = true,
+		Repair = false
+	},
+	Earthquake = {
+		Enabled = false
+	},
+	CameraShake = {
+		Enabled = true,
+		Range = 130,
+		Values = {1.5, 23, 0.1, 1} -- Magnitude, Roughness, FadeIn, FadeOut
+	},
+	Movement = {
+		Speed = 70,
+		Delay = 1,
+		Reversed = false
+	},
+	Rebounding = {
+		Enabled = false,
+		Type = "Ambush",
+		Min = 1,
+		Max = 1,
+		Delay = 1
+	},
+	Damage = {
+		Enabled = true,
+		Range = 25,
+		Amount = 50
+	},
+	Crucifixion = {
+		Enabled = true,
+		Range = 50,
+		Resist = false,
+		Break = true
+	},
+	Death = {
+		Type = "Guiding",
+		Hints = {"You died to uhh...", "Is that A-SIXTY?", "But faster?", "Looks like an error", "I think it works like A-60"},
+		Cause = "SIXTY"
+	}
+})
+
+---====== Debug entity ======---
+
+entity:SetCallback("OnSpawned", function()
+    print("Entity has spawned")
+end)
+
+entity:SetCallback("OnStartMoving", function()
+    print("Entity has started moving")
+end)
+
+entity:SetCallback("OnEnterRoom", function(room: Model, firstTime: boolean)
+    if firstTime == true then
+        print("Entity has entered room: ".. room.Name.. " for the first time")
+    else
+        print("Entity has entered room: ".. room.Name.. " again")
+    end
+end)
+
+entity:SetCallback("OnLookAt", function(lineOfSight: boolean)
+	if lineOfSight == true then
+		print("Player is looking at entity")
+	else
+		print("Player view is obstructed by something")
+	end
+end)
+
+entity:SetCallback("OnRebounding", function(startOfRebound: boolean)
+    if startOfRebound == true then
+        print("Entity has started rebounding")
+	else
+        print("Entity has finished rebounding")
+	end
+end)
+
+entity:SetCallback("OnDespawning", function()
+    print("Entity is despawning")
+end)
+
+entity:SetCallback("OnDespawned", function()
+    print("Entity has despawned")
+end)
+
+---====== Load achievement giver ======---
+local achievementGiver = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"))()
+
+---====== Display achievement ======---
+achievementGiver({
+Title = "Newcomer 60",
+Desc = "Stronger, faster and harder than him",
+Reason = "Survive ?-60",
+Image = "rbxassetid://105939615840551"
+})
+
+entity:SetCallback("OnDamagePlayer", function(newHealth: number)
+	if newHealth <= 0 then
+		print("Entity has killed the player")
+	else
+		print("Entity has damaged the player")
+	end
+end)
+
+--[[
+
+DEVELOPER NOTE:
+By overwriting 'CrucifixionOverwrite' the default crucifixion callback will be replaced with your custom callback.
+
+entity:SetCallback("CrucifixionOverwrite", function()
+    print("Custom crucifixion callback")
+end)
+
+]]--
+
+---====== Run entity ======---
+
+entity:Run(true)
+end
+end)() 
+
+-- Shocker
+coroutine.wrap(function()
+    while true do
+        wait(55)
+        game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+        wait(2)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/Francisco1692qzd/RevivedOldHardcore/refs/heads/main/oldShocker.lua"))()
+
+
+
+
+end
+
+
+end)() 
+
+-- Shocker Retake
+
+coroutine.wrap(function()
+ 
+while true do
+ 
+wait(100)
+ 
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+        wait(3)
+loadstring(game:HttpGet("https://pastebin.com/raw/g5cEqYhJ"))()
+
+end
+
+end)()
+
+--
+
+-- Cease
+coroutine.wrap(function()
+    while true do
+        wait(475)
+        game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+        wait(0)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/PurpleHatsoOfficial/OMG-HC-REMAKE-RETAKE/refs/heads/main/Cease%20v1.txt"))()
+
+
+end
+
+end)()
+
+coroutine.wrap(function()
+while true do
+wait(math.random(600,710))
+local spawner=loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Entity%20Spawner/V2/Source.lua"))()
+local e=spawner.Create({
+Entity={Name="Depth",Asset="https://github.com/sofianmohamedovich-cmyk/tes/blob/main/DEPTHNEWREMAKE.rbxm?raw=true",HeightOffset=0},
+Lights={Flicker={Enabled=true,Duration=5},Shatter=true,Repair=false},
+Earthquake={Enabled=false},
+CameraShake={Enabled=true,Range=100,Values={1.5,20,0.1,1}},
+Movement={Speed=150,Delay=6,Reversed=true},
+Rebounding={Enabled=true,Type="Ambush",Min=2,Max=3,Delay=1},
+Damage={Enabled=true,Range=60,Amount=100},
+Crucifixion={Enabled=true,Range=60,Resist=false,Break=true},
+Death={Type="Guiding",Hints={"You've died to depth...","When the lights flicker, Hide!","Use what you've learned from ambush.","You can do it!"},Cause=""}
+})
+e:Run()
+end
+end)()
+
+coroutine.wrap(function()
+while true do
+wait(math.random(270,555))
+local spawner=loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Entity%20Spawner/V2/Source.lua"))()
+local e=spawner.Create({
+Entity={Name="Smiley",Asset="https://github.com/sofianmohamedovich-cmyk/tes/blob/main/smiley.rbxm?raw=true",HeightOffset=0},
+Lights={Flicker={Enabled=true,Duration=20},Shatter=true,Repair=false},
+Earthquake={Enabled=false},
+CameraShake={Enabled=false,Range=100,Values={1.0,10,0.1,1}},
+Movement={Speed=80,Delay=2,Reversed=false},
+Rebounding={Enabled=false,Type="Ambush",Min=5,Max=8,Delay=2},
+Damage={Enabled=true,Range=30,Amount=10},
+Crucifixion={Enabled=true,Range=40,Resist=false,Break=true},
+Death={Type="Guiding",Hints={"You've died to smiley..","When the lights flicker, Run!","Use what you've learned from Rush, its just slower.","You can do it!"},Cause=""}
+})
+e:Run()
+end
+end)()
+coroutine.wrap(function()
+while true do
+wait(math.random(1000,2000))
+local spawner=loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Entity%20Spawner/V2/Source.lua"))()
+local e=spawner.Create({
+Entity={Name="A-60",Asset="https://github.com/sofianmohamedovich-cmyk/tes/blob/main/A60.rbxm?raw=true",HeightOffset=0},
+Lights={Flicker={Enabled=true,Duration=30},Shatter=false,Repair=false},
+Earthquake={Enabled=false},
+CameraShake={Enabled=false,Range=100,Values={1.0,10,0.1,1}},
+Movement={Speed=300,Delay=2,Reversed=false},
+Rebounding={Enabled=true,Type="Ambush",Min=5,Max=10,Delay=2},
+Damage={Enabled=true,Range=40,Amount=100},
+Crucifixion={Enabled=true,Range=40,Resist=false,Break=true},
+Death={Type="Guiding",Hints={"You've died to...","I.. don't know ...?","Im... not sure how to help, I'm terribly sorry...","Be careful next time..."},Cause="A-60"}
+})
+e:Run()
+end
+end)()
+
+coroutine.wrap(function()
+while true do
+wait(math.random(2000,2200))
+local spawner=loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Entity%20Spawner/V2/Source.lua"))()
+local e=spawner.Create({
+Entity={Name="A-200",Asset="https://github.com/sofianmohamedovich-cmyk/tes/blob/main/A200.rbxm?raw=true",HeightOffset=0},
+Lights={Flicker={Enabled=false,Duration=1},Shatter=false,Repair=false},
+Earthquake={Enabled=false},
+CameraShake={Enabled=false,Range=100,Values={1.0,10,0.1,1}},
+Movement={Speed=60,Delay=3,Reversed=true},
+Rebounding={Enabled=false,Type="Ambush",Min=2,Max=3,Delay=1},
+Damage={Enabled=true,Range=20,Amount=20},
+Crucifixion={Enabled=true,Range=40,Resist=false,Break=true},
+Death={Type="Guiding",Hints={"You've died to...","I.. don't know ...?","Im... not sure how to help, I'm terribly sorry...","Be careful next time..."},Cause="A-120"}
+})
+e:Run()
+end
+end)()
+
+-- Nightmare Rush & Ambush
+ 
+coroutine.wrap(function()
+ 
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Connect(function()
+ 
+    wait(1)
+ 
+	game.Players.LocalPlayer.PlayerGui.MainUI.Jumpscare.Jumpscare_Rush.ImageLabel.ImageColor3 = Color3.fromRGB(255, 0, 0)
+ 
+	game.Players.LocalPlayer.PlayerGui.MainUI.Jumpscare.Jumpscare_Rush.ImageLabelBig.ImageColor3 = Color3.fromRGB(255, 0, 0)
+ 
+game.Players.LocalPlayer.PlayerGui.MainUI.Jumpscare.Jumpscare_Ambush.ImageLabel.ImageColor3 = Color3.fromRGB(255, 5, 50)
+ 
+    if game.Workspace:FindFirstChild("AmbushMoving") then
+ 
+game.Workspace.AmbushMoving.RushNew.Attachment.ParticleEmitter.Color = ColorSequence.new({
+ 
+            ColorSequenceKeypoint.new(0, Color3.new(1, 0.305882, 0.305882)),
+ 
+            ColorSequenceKeypoint.new(0.305882, Color3.new(1, 0.305882, 0.305882)),
+ 
+            ColorSequenceKeypoint.new(0.305882, Color3.new(1, 0.305882, 0.305882)),
+ 
+            ColorSequenceKeypoint.new(1, Color3.new(1, 0.305882, 0.305882))
+ 
+        })
+ 
+game.Workspace.AmbushMoving.RushNew.Attachment.BlackTrail.Color = ColorSequence.new({
+ 
+            ColorSequenceKeypoint.new(0, Color3.new(1, 0, 0)),
+ 
+            ColorSequenceKeypoint.new(0, Color3.new(1, 0, 1)),
+ 
+            ColorSequenceKeypoint.new(1, Color3.new(1, 0, 1)),
+ 
+            ColorSequenceKeypoint.new(0, Color3.new(1, 0, 1))
+ 
+        })
+ 
+		--
+ 
+game.Workspace.AmbushMoving.Ambience.PlaybackSpeed = 0.5		
+ 
+game.Workspace.AmbushMoving.RushNew.PlaySound.PlaybackSpeed = 0.4
+ 
+		game.Workspace.AmbushMoving.RushNew.Footsteps.PlaybackSpeed = 0.5
+ 
+    end
+ 
+    if game.Workspace:FindFirstChild("RushMoving") then
+ 
+        game.Workspace.RushMoving.RushNew.Attachment.BlackTrail.Color = ColorSequence.new({
+ 
+            ColorSequenceKeypoint.new(0, Color3.new(0.407843, 0, 0)),
+ 
+            ColorSequenceKeypoint.new(0, Color3.new(0.407843, 0, 0)),
+ 
+            ColorSequenceKeypoint.new(0.407843, Color3.new(0.407843, 0, 0)),
+ 
+            ColorSequenceKeypoint.new(0.407843, Color3.new(0.407843, 0, 0)),
+ 
+            ColorSequenceKeypoint.new(1, Color3.new(0.407843, 0, 0))
+ 
+        })
+ 
+        game.Workspace.RushMoving.RushNew.Attachment.ParticleEmitter.Color = ColorSequence.new({
+ 
+            ColorSequenceKeypoint.new(0, Color3.new(1, 0, 0)),
+ 
+            ColorSequenceKeypoint.new(0, Color3.new(1, 0, 1)),
+ 
+            ColorSequenceKeypoint.new(1, Color3.new(1, 0, 0))
+ 
+        })
+ 
+		--
+ 
+		game.Workspace.RushMoving.RushNew.PlaySound.PlaybackSpeed = 0.05
+ 
+		game.Workspace.RushMoving.RushNew.Footsteps.PlaybackSpeed = 0.1
+ 
+    end
+ 
+end)
+ 
+--
+ 
+end)()
+ 
+--
+ 
+--
+ 
+--
+
+loadstring(game:HttpGet("https://raw.githubusercontent.com/DripCapybara/Test/main/Doors/Functions.lua"))()
+local Achievements = loadstring(game:HttpGet("https://raw.githubusercontent.com/DripCapybara/Test/refs/heads/main/Doors/Achievements.lua"))()
+
+local reb = false
+local seer = false
+local mat = false
+local phil = false
+local blink = false
+local clam = false
+
+loadstring(game:HttpGet("https://raw.githubusercontent.com/check78/Endless-Doors-In-Doors/main/custom%20doors%20sounds.txt"))()
+loadstring(game:HttpGet("https://pastebin.com/raw/6brG9uma"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/DripCapybara/Doors-Mode-Remakes/refs/heads/main/Victrola.lua"))()
+
+coroutine.wrap(function()
+    while true do
+        wait()
+        workspace.CurrentRooms[game.ReplicatedStorage.GameData.LatestRoom.Value].Door.Door.Unlock.SoundId = "rbxassetid://7758131110"
+        workspace.CurrentRooms[game.ReplicatedStorage.GameData.LatestRoom.Value].Door.Door.SlamOpen.SoundId = "rbxassetid://9113647192"
+        workspace.CurrentRooms[game.ReplicatedStorage.GameData.LatestRoom.Value].Door.Door.SlamOpen.TimePosition = 0.2
+    end
+end)()
+
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+
+-- Rebound
+coroutine.wrap(function()
+    while true do
+        wait(455)
+        game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+          if workspace:FindFirstChild("SeekMovingNewClone") or workspace.CurrentRooms:FindFirstChild("50") then
+          return
+    end
+        wait(1.5)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/eliazbp92-collab/Endless-mode/refs/heads/main/Rebound.lua"))()
+if reb == false then
+wait(3)
+reb = true
+Achievements({
+    Title = "I Always Come Back.",
+    Desc = "Encounter Rebound.",
+    Reason = " ",
+    Image = GetGitImage("https://github.com/check78/entity-images/blob/main/cookiemonster.png?raw=true","boundbadgev2"),
+})
+end
+    end
+end)()
+
+-- Overseer Eyes
+coroutine.wrap(function()
+    while true do
+        wait(597)
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+  if workspace:FindFirstChild("SeekMovingNewClone") or workspace.CurrentRooms:FindFirstChild("50") then
+          return
+    end
+wait(0.5)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/eliazbp92-collab/Endless-mode/refs/heads/main/Overseer.lua"))()
+if seer == false then
+wait(3)
+seer = true
+Achievements({
+    Title = "Staring Back.",
+    Desc = "Encounter Overseer Eyes.",
+    Reason = " ",
+    Image = GetGitImage("https://github.com/check78/worldcuuuup/blob/main/OverseerBadge.png?raw=true","seerbadge"),
+})
+end
+    end
+end)()
+
+-- Matcher
+coroutine.wrap(function()
+    while true do
+        wait(880)
+        game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+          if workspace:FindFirstChild("SeekMovingNewClone") or workspace.CurrentRooms:FindFirstChild("50") then
+          return
+    end
+        wait(0.3)
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/eliazbp92-collab/Endless-mode/refs/heads/main/Matcher.lua"))()
+        if mat == false then
+        wait(3)
+        mat = true
+Achievements({
+    Title = "No match for me!",
+    Desc = "Encounter Matcher.",
+    Reason = " ",
+    Image = GetGitImage("https://github.com/check78/worldcuuuup/blob/main/MatchBadge.png?raw=true","matchbadge"),
+})
+end
+    end
+end)()
+
+-- Claim
+coroutine.wrap(function()
+    while true do
+        wait(4650)
+        game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+          if workspace:FindFirstChild("SeekMovingNewClone") or workspace.CurrentRooms:FindFirstChild("50") then
+          return
+    end
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/eliazbp92-collab/Endless-mode/refs/heads/main/Claim.lua"))()
+if clam == false then
+wait(3)
+clam = true
+Achievements({
+    Title = "In Sight.",
+    Desc = "Encounter Claim.",
+    Reason = " ",
+    Image = GetGitImage("https://github.com/check78/entity-images/blob/main/InSight.png?raw=true","Im_Not_Playing_These_Games"),
+})
+end
+    end
+end)()
+
+-- Phil
+coroutine.wrap(function()
+    while true do
+        wait(1000)
+        game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+        local Phil = Instance.new("Part")
+Phil.Anchored = true
+Phil.CanCollide = false
+Phil.Parent = workspace
+Phil.Transparency = 1
+local face = game:GetObjects("rbxassetid://10736929559")[1]
+face.Parent = Phil
+face.ImageLabel.Image = GetGitImage("https://github.com/check78/entity-images/blob/main/Untitled241_20230322155244.png?raw=true","phil")
+local num=0
+if currentLoadedRoom:FindFirstChild("Nodes") then
+   num = math.floor(#currentLoadedRoom.Nodes:GetChildren()/2)
+end
+Phil.CFrame=(
+	num==0 and currentLoadedRoom[currentLoadedRoom.Name] or currentLoadedRoom.Nodes[num]
+).CFrame + Vector3.new(0, 5, 0)
+wait(1)
+ModuleEvents = require(game:GetService("ReplicatedStorage").ClientModules.Module_Events)
+ModuleEvents.shatter(workspace.CurrentRooms[game:GetService("ReplicatedStorage").GameData.LatestRoom.Value])
+    Phil.CFrame = CFrame.new(0, 0, 35000)
+		local CameraShaker = require(game.ReplicatedStorage.CameraShaker)
+		local camara = game.Workspace.CurrentCamera
+		local camShake = CameraShaker.new(Enum.RenderPriority.Camera.Value, function(shakeCf)
+			camara.CFrame = camara.CFrame * shakeCf
+		end)
+		local camara = game.Workspace.CurrentCamera
+		local camShake = CameraShaker.new(Enum.RenderPriority.Camera.Value, function(shakeCf)
+			camara.CFrame = camara.CFrame * shakeCf
+		end)
+		camShake:Start()
+		camShake:ShakeOnce(100,50,0.5,0.5)
+        local roast = Instance.new("Sound")
+    roast.Parent = workspace
+    roast.Name = "Break2"
+    roast.SoundId = "rbxassetid://6737582037"
+    roast.Volume = 1
+    local roast1 = Instance.new("Sound")
+    roast1.Parent = workspace
+    roast1.Name = "Break1"
+    roast1.SoundId = "rbxassetid://9103909576"
+    roast1.Volume = 1
+    local roast2 = Instance.new("Sound")
+    roast2.Parent = workspace
+    roast2.Name = "Break2"
+    roast2.SoundId = "rbxassetid://5961220911"
+    roast2.Volume = 1
+    roast2:Play()
+    roast1:Play()
+    roast:Play()
+	local tweeninfo = TweenInfo.new(0.5)
+	local info = {Color = Color3.new(0, 0, 0)}
+	for i,v in pairs(workspace.CurrentRooms[game:GetService("ReplicatedStorage").GameData.LatestRoom.Value]:GetDescendants()) do
+		if v:IsA("Light") then
+			game.TweenService:Create(v,tweeninfo,info):Play()
+			if v.Parent.Name == "LightFixture" then
+				game.TweenService:Create(v.Parent,tweeninfo,info):Play()
+			end
+		end
+	end
+workspace.CurrentRooms[game.ReplicatedStorage.GameData.LatestRoom.Value].Assets.Rug:Destroy()
+room = game:GetService("ReplicatedStorage").GameData.LatestRoom.Value
+for i, v in pairs(workspace.CurrentRooms[room].Parts:GetChildren()) do 
+	if v.Name == "Wall" then
+		v.Material = "Limestone"
+		v.Color = Color3.new(0, 0, 0)
+			if v:FindFirstChild("Wallpaper") ~= nil then
+			v.Wallpaper:Destroy()
+			end
+	end
+end
+for i, v in pairs(workspace.CurrentRooms[room].Parts.DropCeiling:GetChildren()) do 
+	if v.Name == "Ceiling" then
+		v.Material = "Limestone"
+		v.Color = Color3.new(0, 0, 0)
+	end
+end
+for i, v in pairs(workspace.CurrentRooms[room].Parts.DropCeiling.Model:GetChildren()) do 
+	v.Material = "Limestone"
+	v.Color = Color3.new(0, 0, 0)
+end
+    for i,v in pairs(workspace.CurrentRooms[game.ReplicatedStorage.GameData.LatestRoom.Value].Parts:GetDescendants()) do
+  if v:IsA("BasePart") and game.ReplicatedStorage.GameData.LatestRoom.Value < 90 then
+        v.Material = Enum.Material.Limestone
+        v.Color = Color3.new(0, 0, 0) -- sets the color
+        end
+    end
+        if phil == false then
+        wait(3)
+        phil = true
+Achievements({
+    Title = "I can't see anything!",
+    Desc = "Encounter Phil.",
+    Reason = " ",
+    Image = GetGitImage("https://github.com/check78/worldcuuuup/blob/main/PhilStone.png?raw=true","philbadge"),
+})
+end
+    end
+end)()
+
+-- Blink
+coroutine.wrap(function()
+    while true do
+        wait(750)
+        game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+          if workspace:FindFirstChild("SeekMovingNewClone") or workspace.CurrentRooms:FindFirstChild("50") then
+          return
+    end
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/eliazbp92-collab/Endless-mode/refs/heads/main/Blink.lua"))()
+        if blink == false then
+            wait(5)
+            blink = true
+Achievements({
+    Title = "Green Light, Red Light!",
+    Desc = "Encounter Blink.",
+    Reason = " ",
+    Image = GetGitImage("https://github.com/check78/entity-images/blob/main/omg.png?raw=true","mmmtasty"),
+})
+end
+    end
+end)()
+
+-- Greed
+coroutine.wrap(function()
+    while true do
+        wait(9450)
+        game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+          if workspace:FindFirstChild("SeekMovingNewClone") or workspace.CurrentRooms:FindFirstChild("50") then
+          return
+    end
+       
+local ded = false
+local gone = false
+local sound = Instance.new("Sound",game.Lighting)
+sound.SoundId = "rbxassetid://166047422"
+sound.Volume = 5
+sound:Play()
+
+if game.Players.LocalPlayer.Character.Humanoid.Health<=0 then
+   ded = true
+end
+
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Connect(function()
+if gone == false then
+		if ded == false then
+		    game.Players.LocalPlayer.Character.Humanoid:TakeDamage(100)
+		    ded = true
+		loadstring(game:HttpGet("https://raw.githubusercontent.com/check78/Jumpscares/main/GreedJumpscare.txt"))()
+		    game:GetService("ReplicatedStorage").GameStats["Player_".. game.Players.LocalPlayer.Name].Total.DeathCause.Value = "Greed"
+		wait(1)
+Achievements({
+ Title = "Too Greedy.",
+ Desc = "Die to Greed",
+ Reason = "",
+ Image = GetGitImage("https://github.com/check78/worldcuuuup/blob/main/GreedBadge1.png?raw=true","GreedyBadge")
+})
+        end
+end
+end)
+
+local tweenColor = game:GetService("TweenService"):Create(game.Lighting.MainColorCorrection, TweenInfo.new(2), {Contrast = -0.19})
+     tweenColor:Play()
+     local tweenSat = game:GetService("TweenService"):Create(game.Lighting.MainColorCorrection, TweenInfo.new(2), {Saturation = -0.19})
+     tweenSat:Play()
+     local TW2 = game.TweenService:Create(game.Lighting.MainColorCorrection, TweenInfo.new(2),{TintColor = Color3.fromRGB(255, 191, 154)})
+		TW2:Play()
+	wait(5.7)
+		local tween = game:GetService("TweenService")
+		tween:Create(game.Lighting.MainColorCorrection, TweenInfo.new(4), {Contrast = 0}):Play()
+		tween:Create(game.Lighting.MainColorCorrection, TweenInfo.new(4), {Saturation = 0}):Play()
+		local TW = game.TweenService:Create(game.Lighting.MainColorCorrection, TweenInfo.new(4),{TintColor = Color3.fromRGB(255, 255, 255)})
+		TW:Play()
+		gone = true
+    end
+end)()
+ workspace.CurrentRooms[game.ReplicatedStorage.GameData.LatestRoom.Value].Assets.ChildAdded:Connect(function(eye)
+	if eye.Name == "LeverForGate" then
+		wait(0.6)
+        if workspace:FindFirstChild("Overseer") then
+        workspace.Overseer:Destroy()
+        end
+	end
+end)
+
+-- No Overseer in Seek Chase
+workspace.ChildAdded:Connect(function(seek)
+	if seek.Name == "SeekMovingNewClone" then
+		wait(0.6)
+		if workspace:FindFirstChild("Overseer") then
+        workspace.Overseer:Destroy()
+        end
+	end
+end)
+
+-- No Overseer and Normal Eyes Combo
+workspace.ChildAdded:Connect(function(seek)
+	if seek.Name == "Eyes" then
+		wait(0.6)
+        if workspace:FindFirstChild("Overseer") then
+        workspace.Overseer:Destroy()
+        end
+	end
+end)
+
+--workspace.Ambience_Seek.SoundId = GetGitSound("https://github.com/check78/worldcuuuup/blob/main/EndlessSeekChase.mp3?raw=true","EndlessSeekChase")
+--workspace.Ambience_Seek.Volume = 5
+    local roast = Instance.new("Sound")
+    roast.Parent = workspace
+    roast.Name = "Omg"
+    roast.SoundId = "rbxassetid://4835664238"
+    roast.Volume = 1
+    roast.Pitch = 1
+    roast.TimePosition = 0.2
+    roast:Play()
+local Sounds = Instance.new("Folder")
+Sounds.Name = "Mimic"
+Sounds.Parent = workspace
+--loadstring(game:HttpGet("https://raw.githubusercontent.com/check78/Endless-Doors-In-Doors/main/TextChatService.lua"))()
