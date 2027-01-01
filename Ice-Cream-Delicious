@@ -1,0 +1,66 @@
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+local camera = workspace.CurrentCamera
+
+-- Create Tool
+local Tool = Instance.new("Tool")
+Tool.Name = "Ice Cream"
+Tool.RequiresHandle = true
+Tool.CanBeDropped = false
+
+-- Handle
+local Handle = Instance.new("Part")
+Handle.Name = "Handle"
+Handle.Size = Vector3.new(0.4,1,0.4)
+Handle.Material = Enum.Material.SmoothPlastic
+Handle.Color = Color3.fromRGB(222,184,135)
+Handle.Parent = Tool
+
+-- Ice Cream Scoop
+local Scoop = Instance.new("Part")
+Scoop.Shape = Enum.PartType.Ball
+Scoop.Size = Vector3.new(0.7,0.7,0.7)
+Scoop.Color = Color3.fromRGB(255,190,210)
+Scoop.Material = Enum.Material.SmoothPlastic
+Scoop.CanCollide = false
+Scoop.Parent = Tool
+
+local Weld = Instance.new("WeldConstraint")
+Weld.Part0 = Handle
+Weld.Part1 = Scoop
+Weld.Parent = Handle
+
+Scoop.CFrame = Handle.CFrame * CFrame.new(0,0.8,0)
+
+Tool.Activated:Connect(function()
+    if Tool:GetAttribute("Used") then return end
+    Tool:SetAttribute("Used", true)
+
+    -- Brain freeze
+    local originalSpeed = humanoid.WalkSpeed
+    humanoid.WalkSpeed = 8
+
+    for i = 1,20 do
+        camera.CFrame *= CFrame.new(
+            math.random(-2,2)/100,
+            math.random(-2,2)/100,
+            0
+        )
+        task.wait(0.1)
+    end
+
+    -- Speed boost
+    humanoid.WalkSpeed = 22
+
+    task.wait(15)
+
+    humanoid.WalkSpeed = originalSpeed
+
+    Tool:Destroy()
+end)
+
+Tool.Parent = player.Backpack
