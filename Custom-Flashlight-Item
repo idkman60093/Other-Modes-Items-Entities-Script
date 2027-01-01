@@ -1,0 +1,66 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- Create Tool
+local Tool = Instance.new("Tool")
+Tool.Name = "Flashlight"
+Tool.RequiresHandle = true
+Tool.CanBeDropped = false
+
+-- Handle
+local Handle = Instance.new("Part")
+Handle.Name = "Handle"
+Handle.Size = Vector3.new(0.35, 1.3, 0.35)
+Handle.Material = Enum.Material.Metal
+Handle.Color = Color3.fromRGB(55,55,55)
+Handle.Parent = Tool
+
+-- Lens
+local Lens = Instance.new("Part")
+Lens.Name = "Lens"
+Lens.Shape = Enum.PartType.Cylinder
+Lens.Size = Vector3.new(0.45,0.2,0.45)
+Lens.Material = Enum.Material.Glass
+Lens.Color = Color3.fromRGB(220,220,220)
+Lens.CanCollide = false
+Lens.Parent = Tool
+
+local Weld = Instance.new("WeldConstraint")
+Weld.Part0 = Handle
+Weld.Part1 = Lens
+Weld.Parent = Handle
+
+Lens.CFrame = Handle.CFrame * CFrame.new(0,0.75,0) * CFrame.Angles(math.rad(90),0,0)
+
+-- SpotLight
+local Spot = Instance.new("SpotLight")
+Spot.Parent = Handle
+Spot.Enabled = false
+Spot.Face = Enum.NormalId.Top
+Spot.Brightness = 4
+Spot.Range = 55
+Spot.Angle = 70
+
+-- PointLight
+local Point = Instance.new("PointLight")
+Point.Parent = Handle
+Point.Enabled = false
+Point.Brightness = 0.8
+Point.Range = 12
+
+-- Click Sound
+local Click = Instance.new("Sound")
+Click.Parent = Handle
+Click.SoundId = "rbxassetid://9113420779"
+Click.Volume = 1
+
+local On = false
+
+Tool.Activated:Connect(function()
+    On = not On
+    Spot.Enabled = On
+    Point.Enabled = On
+    Click:Play()
+end)
+
+Tool.Parent = player:WaitForChild("Backpack")
