@@ -1,0 +1,58 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- Create Tool
+local Tool = Instance.new("Tool")
+Tool.Name = "Chocolate"
+Tool.RequiresHandle = true
+Tool.CanBeDropped = false
+
+-- Handle
+local Handle = Instance.new("Part")
+Handle.Name = "Handle"
+Handle.Size = Vector3.new(0.8, 1, 0.2)
+Handle.Material = Enum.Material.SmoothPlastic
+Handle.Color = Color3.fromRGB(92, 51, 23)
+Handle.Parent = Tool
+
+-- Wrapper
+local Wrapper = Instance.new("Part")
+Wrapper.Name = "Wrapper"
+Wrapper.Size = Vector3.new(0.82, 0.35, 0.22)
+Wrapper.Material = Enum.Material.SmoothPlastic
+Wrapper.Color = Color3.fromRGB(255, 215, 0)
+Wrapper.CanCollide = false
+Wrapper.Parent = Tool
+
+local Weld = Instance.new("WeldConstraint")
+Weld.Part0 = Handle
+Weld.Part1 = Wrapper
+Weld.Parent = Handle
+
+Wrapper.CFrame = Handle.CFrame * CFrame.new(0, -0.3, 0)
+
+Tool.Activated:Connect(function()
+    if Tool:GetAttribute("Used") then return end
+    Tool:SetAttribute("Used", true)
+
+    local character = player.Character or player.CharacterAdded:Wait()
+    local humanoid = character:FindFirstChildOfClass("Humanoid")
+    if not humanoid then return end
+
+    -- Heal
+    humanoid.Health = math.min(humanoid.MaxHealth, humanoid.Health + 15)
+
+    -- Speed boost
+    local oldSpeed = humanoid.WalkSpeed
+    humanoid.WalkSpeed = oldSpeed + 4
+
+    task.wait(10)
+
+    if humanoid.Parent then
+        humanoid.WalkSpeed = oldSpeed
+    end
+
+    Tool:Destroy()
+end)
+
+Tool.Parent = player:WaitForChild("Backpack")
